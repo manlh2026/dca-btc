@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#08090d">
+<title>BTC DCA Plan v2 · Vùng 50x</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>₿</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,500;9..40,700;9..40,800&display=swap');
+  :root {
+    --bg:#08090d;--sf:#10131a;--card:#161a24;
+    --acc:#f7931a;--acc-s:rgba(247,147,26,.1);
+    --g:#34d399;--g-s:rgba(52,211,153,.1);
+    --r:#f87171;--r-s:rgba(248,113,113,.08);
+    --b:#60a5fa;--b-s:rgba(96,165,250,.1);
+    --v:#a78bfa;--v-s:rgba(167,139,250,.1);
+    --y:#fbbf24;--y-s:rgba(251,191,36,.1);
+    --t:#e8eaed;--d:#8b919a;--m:#555b66;--bd:#1e222d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--t);font-family:'DM Sans',system-ui,sans-serif;padding:20px 16px;min-height:100vh;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto}
+
+  .hdr{text-align:center;padding-bottom:22px;border-bottom:1px solid var(--bd);margin-bottom:22px}
+  .badge{display:inline-flex;gap:6px;align-items:center;background:var(--acc-s);padding:5px 12px;border-radius:20px;margin-bottom:10px}
+  .badge span{font-size:10px;color:var(--acc);font-weight:700;letter-spacing:1.5px}
+  .hdr h1{font-size:20px;font-weight:800;margin:6px 0 4px}
+  .hdr .s{color:var(--d);font-size:12px}
+
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+  .pc{background:var(--card);border-radius:12px;padding:12px;border:1px solid var(--bd);text-align:center}
+  .pc .lb{font-size:9px;color:var(--m);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+  .pc .vl{font-size:16px;font-weight:700}
+  .pc .sb{font-size:10px;color:var(--d);margin-top:2px}
+
+  .tabs{display:flex;gap:3px;background:var(--card);padding:3px;border-radius:11px;margin-bottom:18px}
+  .tab{flex:1;padding:9px 4px;border-radius:9px;border:none;cursor:pointer;font-size:12px;font-weight:600;background:transparent;color:var(--m);font-family:inherit;transition:all .2s}
+  .tab.on{background:var(--acc);color:#000}
+
+  .ph{border-radius:11px;padding:11px 14px;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+  .pn{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#000;flex-shrink:0}
+  .pt{font-weight:700;font-size:13px}
+  .ps{font-size:10px;color:var(--d)}
+
+  .bk{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:15px 16px;margin-bottom:18px}
+  .bk p{font-size:13px;line-height:1.75;color:var(--d)}
+
+  .zn{border-radius:10px;padding:11px 13px;margin-bottom:7px;cursor:pointer;border:1px solid transparent;transition:border .2s}
+  .zn:last-child{margin-bottom:0}
+  .zn.ex{border-color:rgba(255,255,255,.08)}
+  .zr{display:flex;justify-content:space-between;align-items:center}
+  .zl{font-size:14px;font-weight:700}
+  .zt{font-size:10px;color:var(--m);margin-top:1px}
+  .za{font-size:17px;font-weight:700;text-align:right}
+  .zp{font-size:10px;color:var(--m)}
+  .zd{margin-top:9px;padding-top:9px;border-top:1px solid var(--bd);font-size:12px;line-height:1.7;color:var(--d);display:none}
+  .zn.ex .zd{display:block}
+
+  .ab{display:flex;border-radius:8px;overflow:hidden;height:30px;margin-bottom:8px}
+  .as{display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#000}
+  .al{display:flex;gap:10px;flex-wrap:wrap}
+  .al .dt{width:7px;height:7px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:middle}
+  .al span{font-size:10px;color:var(--d)}
+
+  .rsk{background:var(--r-s);border:1px solid rgba(248,113,113,.15);border-radius:12px;padding:15px 16px;margin-bottom:18px}
+  .rsk h4{font-weight:700;font-size:12px;color:var(--r);margin-bottom:7px}
+  .rsk p{font-size:13px;line-height:1.8;color:var(--d)}
+
+  .trk{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:15px 16px;margin-bottom:18px}
+  .trk-t{font-size:10px;font-weight:700;color:var(--acc);letter-spacing:.5px;margin-bottom:10px}
+  .tr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd)}
+  .tr:last-child{border:none}
+  .trl{font-size:12px;color:var(--d)}
+  .trv{font-size:13px;font-weight:700}
+  .tri{background:var(--card);border:1px solid var(--bd);border-radius:7px;padding:5px 9px;color:var(--t);font-size:13px;font-weight:700;width:105px;text-align:right;font-family:inherit}
+  .tri:focus{outline:none;border-color:var(--acc)}
+
+  .sep{height:1px;background:var(--bd);margin:18px 0}
+  .ft{text-align:center;margin-top:18px;font-size:10px;color:var(--m);line-height:1.6}
+
+  .tc{display:none}.tc.on{display:block}
+
+  .sim{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:15px 16px;margin-bottom:18px}
+  .sim-r{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+  .sim-r:last-child{border:none}
+
+  @media(max-width:400px){.pgrid{gap:6px}.pc .vl{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="badge"><span>₿ PLAN v2 · VÙNG 50x</span></div>
+    <h1>DCA Bitcoin · 06/06 → 20/09/2026</h1>
+    <div class="s">Vốn $24,000 · Tích lũy tối đa vùng $50k-$59k</div>
+  </div>
+
+  <div class="pgrid">
+    <div class="pc">
+      <div class="lb">Đã đầu tư</div>
+      <div class="vl" style="color:var(--acc)">$6,242</div>
+      <div class="sb">0.08982 BTC</div>
+    </div>
+    <div class="pc">
+      <div class="lb">Avg hiện tại</div>
+      <div class="vl" style="color:var(--r)">$69,498</div>
+      <div class="sb">cần hạ tối đa</div>
+    </div>
+    <div class="pc">
+      <div class="lb">Vốn còn lại</div>
+      <div class="vl" style="color:var(--b)">$17,757</div>
+      <div class="sb">107 ngày</div>
+    </div>
+    <div class="pc">
+      <div class="lb">Vùng mục tiêu</div>
+      <div class="vl" style="color:var(--g)">$50k-$59k</div>
+      <div class="sb">tích lũy tối đa</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="sw('plan',this)">Kế hoạch</button>
+    <button class="tab" onclick="sw('sim',this)">Mô phỏng</button>
+    <button class="tab" onclick="sw('trk',this)">Theo dõi</button>
+    <button class="tab" onclick="sw('rl',this)">Nguyên tắc</button>
+  </div>
+
+  <!-- PLAN -->
+  <div id="t-plan" class="tc on">
+
+    <div class="ph" style="background:var(--b-s);border:1px solid rgba(96,165,250,.2)">
+      <div class="pn" style="background:var(--b)">1</div>
+      <div><div class="pt" style="color:var(--b)">DCA nền tảng · $50/ngày</div><div class="ps">Chạy liên tục từ 06/06, bất kể giá</div></div>
+    </div>
+    <div class="bk">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+        <div style="font-size:30px;font-weight:800;color:var(--b)">$50<span style="font-size:13px;font-weight:500;color:var(--d)">/ngày</span></div>
+        <div style="text-align:right"><div style="font-size:15px;font-weight:700">$5,350</div><div style="font-size:10px;color:var(--m)">tổng 107 ngày</div></div>
+      </div>
+      <p>Phần này chạy tự động mỗi ngày, không phụ thuộc vào giá hay vùng nào. Kể cả ở $61k, mỗi lần mua vẫn kéo avg từ $69.5k xuống dần. Đây là kỷ luật nền tảng, không ngắt trừ khi hết vốn giai đoạn.</p>
+    </div>
+
+    <div class="ph" style="background:var(--g-s);border:1px solid rgba(52,211,153,.2)">
+      <div class="pn" style="background:var(--g)">2</div>
+      <div><div class="pt" style="color:var(--g)">Deploy theo vùng 50x</div><div class="ps">Quỹ dự phòng $12,407 · kích hoạt khi giá vào vùng</div></div>
+    </div>
+    <div class="bk" style="margin-bottom:8px;padding-bottom:10px">
+      <p style="margin-bottom:12px">Khi BTC rơi vào vùng $50k-$59k, chia quỹ dự phòng thành 3 lớp. Lớp dưới mua mạnh hơn lớp trên. Mỗi lớp chia nhỏ 3-5 lệnh rải trong vài ngày.</p>
+
+      <div class="zn" style="background:var(--y-s)" onclick="tz(this)">
+        <div class="zr">
+          <div><div class="zl" style="color:var(--y)">$59k → $56k</div><div class="zt">Lớp trên · mua nhẹ</div></div>
+          <div><div class="za" style="color:var(--y)">$2,481</div><div class="zp">20%</div></div>
+        </div>
+        <div class="zd">Giá bắt đầu vào vùng 50x. Mua nhẹ, chia $2,481 thành 4-5 lệnh. Mục đích chính là bắt đầu tích lũy, chưa cần dồn lực. Nếu giá bật lại lên $60k+, phần chưa deploy giữ nguyên cho lớp dưới.</div>
+      </div>
+      <div class="zn" style="background:var(--g-s)" onclick="tz(this)">
+        <div class="zr">
+          <div><div class="zl" style="color:var(--g)">$56k → $53k</div><div class="zt">Lớp giữa · mua chuẩn</div></div>
+          <div><div class="za" style="color:var(--g)">$4,342</div><div class="zp">35%</div></div>
+        </div>
+        <div class="zd">Vùng tích lũy chính. Deploy $4,342 mạnh tay hơn, chia thành 3-4 lệnh. Nếu lớp trên chưa deploy hết, gộp phần dư vào đây. Đây là vùng mà mỗi đồng bỏ ra bắt đầu kéo avg xuống đáng kể.</div>
+      </div>
+      <div class="zn" style="background:var(--acc-s)" onclick="tz(this)">
+        <div class="zr">
+          <div><div class="zl" style="color:var(--acc)">$53k → $50k</div><div class="zt">Lớp dưới · mua mạnh nhất</div></div>
+          <div><div class="za" style="color:var(--acc)">$5,584</div><div class="zp">45%</div></div>
+        </div>
+        <div class="zd">Vùng vàng. Dồn lực tối đa $5,584 cộng mọi phần dư từ các lớp trên chưa deploy hết. Chia 3 lệnh lớn. Đây là vùng giá tốt nhất trong kịch bản 50x, mỗi đồng ở đây giá trị gấp đôi so với mua ở $59k về mặt hạ avg.</div>
+      </div>
+    </div>
+
+    <div style="background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:18px">
+      <div style="font-size:10px;color:var(--m);margin-bottom:8px;font-weight:600;letter-spacing:.5px">QUY TẮC CHUYỂN ĐẠN</div>
+      <p style="font-size:12px;line-height:1.75;color:var(--d);margin:0">Phần vốn của lớp trên chưa deploy hết luôn được chuyển xuống lớp dưới kế tiếp, không bao giờ chuyển ngược lên. Nếu giá chạm $53k mà bạn vẫn còn đạn từ lớp $59k-$56k, gộp hết vào lớp $53k-$50k.</p>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="ph" style="background:var(--v-s);border:1px solid rgba(167,139,250,.2)">
+      <div class="pn" style="background:var(--v)">3</div>
+      <div><div class="pt" style="color:var(--v)">Sau 20/09/2026</div><div class="ps">$16,000 bổ sung + phần dư</div></div>
+    </div>
+    <div class="bk">
+      <p>Vốn chưa deploy cộng dồn với $16k mới. Đánh giá lại vùng giá lúc đó: nếu BTC vẫn trong vùng 50x, tiếp tục DCA + deploy theo lớp. Nếu đã bật lên trên $60k, chuyển sang chế độ DCA thuần $50/ngày và chờ giá quay lại vùng mua. Không chạy theo giá lên.</p>
+    </div>
+
+    <div style="background:var(--sf);border-radius:12px;padding:14px 16px;border:1px solid var(--bd)">
+      <div style="font-size:10px;color:var(--m);margin-bottom:8px;font-weight:600;letter-spacing:.5px">PHÂN BỔ VỐN GĐ1: $17,757</div>
+      <div class="ab">
+        <div class="as" style="width:30%;background:var(--b)">DCA $5,350</div>
+        <div class="as" style="width:14%;background:var(--y);border-left:1px solid rgba(0,0,0,.2)">$2.5k</div>
+        <div class="as" style="width:24.5%;background:var(--g);border-left:1px solid rgba(0,0,0,.2)">$4.3k</div>
+        <div class="as" style="width:31.5%;background:var(--acc);border-left:1px solid rgba(0,0,0,.2)">$5.6k</div>
+      </div>
+      <div class="al">
+        <span><span class="dt" style="background:var(--b)"></span>DCA $50/ngày</span>
+        <span><span class="dt" style="background:var(--y)"></span>$59k-56k (20%)</span>
+        <span><span class="dt" style="background:var(--g)"></span>$56k-53k (35%)</span>
+        <span><span class="dt" style="background:var(--acc)"></span>$53k-50k (45%)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIM -->
+  <div id="t-sim" class="tc">
+    <div class="bk" style="border-color:rgba(96,165,250,.2)">
+      <div style="font-weight:700;font-size:13px;color:var(--b);margin-bottom:8px">📊 Nếu deploy toàn bộ trong vùng 50x</div>
+      <p style="margin-bottom:14px">Ba kịch bản dựa trên mức giá trung bình mà bạn thực sự mua được trong vùng $50k-$59k. Giai đoạn 1 dùng $17,757.</p>
+    </div>
+
+    <div class="sim">
+      <div style="font-size:10px;color:var(--m);font-weight:600;letter-spacing:.5px;margin-bottom:8px">GĐ1: CHỈ VỚI $17,757</div>
+      <div class="sim-r">
+        <div><div style="font-size:12px;color:var(--d)">Mua avg ~$58k</div><div style="font-size:9px;color:var(--m)">Chỉ chạm lớp trên</div></div>
+        <div style="font-size:15px;font-weight:700;color:var(--y)">Avg $60,200</div>
+      </div>
+      <div class="sim-r">
+        <div><div style="font-size:12px;color:var(--d)">Mua avg ~$55k</div><div style="font-size:9px;color:var(--m)">Deploy đều cả 3 lớp</div></div>
+        <div style="font-size:15px;font-weight:700;color:var(--g)">Avg $58,100</div>
+      </div>
+      <div class="sim-r">
+        <div><div style="font-size:12px;color:var(--d)">Mua avg ~$52k</div><div style="font-size:9px;color:var(--m)">Dồn lực lớp dưới</div></div>
+        <div style="font-size:15px;font-weight:700;color:var(--acc)">Avg $56,000</div>
+      </div>
+    </div>
+
+    <div class="sim">
+      <div style="font-size:10px;color:var(--m);font-weight:600;letter-spacing:.5px;margin-bottom:8px">GĐ1 + GĐ2: TỔNG $40,000</div>
+      <div class="sim-r">
+        <div><div style="font-size:12px;color:var(--d)">Mua avg ~$57k</div><div style="font-size:9px;color:var(--m)">Giá ở nửa trên vùng 50x</div></div>
+        <div style="font-size:15px;font-weight:700;color:var(--y)">Avg $58,500</div>
+      </div>
+      <div class="sim-r">
+        <div><div style="font-size:12px;color:var(--d)">Mua avg ~$54k</div><div style="font-size:9px;color:var(--m)">Giá ở giữa vùng 50x</div></div>
+        <div style="font-size:15px;font-weight:700;color:var(--g)">Avg $56,200</div>
+      </div>
+      <div class="sim-r">
+        <div><div style="font-size:12px;color:var(--d)">Mua avg ~$51k</div><div style="font-size:9px;color:var(--m)">Dồn lực đáy vùng 50x</div></div>
+        <div style="font-size:15px;font-weight:700;color:var(--acc)">Avg $54,000</div>
+      </div>
+    </div>
+
+    <div class="bk" style="border-color:rgba(52,211,153,.2)">
+      <div style="font-weight:700;font-size:13px;color:var(--g);margin-bottom:8px">💡 Nhận xét</div>
+      <p>Với kịch bản giá trong vùng 50x, avg sau giai đoạn 1 sẽ rơi vào khoảng $56k-$60k tùy mức giá mua được. Khi cộng thêm $16k ở giai đoạn 2, avg tiến về vùng $54k-$58k. Càng dồn lực vào lớp $53k-$50k, kết quả càng tốt. Đó là lý do plan phân bổ 45% vốn dự phòng cho lớp dưới cùng.</p>
+    </div>
+  </div>
+
+  <!-- TRACKER -->
+  <div id="t-trk" class="tc">
+    <div class="trk">
+      <div class="trk-t">📊 CẬP NHẬT VỊ THẾ</div>
+      <div class="tr">
+        <div class="trl">Tổng đã đầu tư ($)</div>
+        <input class="tri" id="i1" type="number" value="6242" oninput="rc()">
+      </div>
+      <div class="tr">
+        <div class="trl">Tổng BTC đang giữ</div>
+        <input class="tri" id="i2" type="number" step="0.00001" value="0.08982" oninput="rc()">
+      </div>
+      <div class="tr">
+        <div class="trl">Giá BTC hiện tại ($)</div>
+        <input class="tri" id="i3" type="number" value="61000" oninput="rc()">
+      </div>
+      <div style="height:1px;background:var(--bd);margin:10px 0"></div>
+      <div class="tr">
+        <div class="trl">Giá trung bình mua</div>
+        <div class="trv" id="o1" style="color:var(--r)">$69,498</div>
+      </div>
+      <div class="tr">
+        <div class="trl">Giá trị hiện tại</div>
+        <div class="trv" id="o2" style="color:var(--b)">$5,479</div>
+      </div>
+      <div class="tr">
+        <div class="trl">Lãi / Lỗ</div>
+        <div class="trv" id="o3" style="color:var(--r)">-$763</div>
+      </div>
+      <div class="tr">
+        <div class="trl">% Lãi / Lỗ</div>
+        <div class="trv" id="o4" style="color:var(--r)">-12.2%</div>
+      </div>
+      <div style="height:1px;background:var(--bd);margin:10px 0"></div>
+      <div class="tr">
+        <div class="trl">Vốn đã dùng / $24k</div>
+        <div class="trv" id="o5" style="color:var(--acc)">26%</div>
+      </div>
+      <div style="margin-top:10px;height:8px;background:var(--card);border-radius:4px;overflow:hidden">
+        <div id="o6" style="height:100%;background:var(--acc);border-radius:4px;width:26%;transition:width .3s"></div>
+      </div>
+    </div>
+    <div class="bk"><p style="font-size:11px;color:var(--m)">Nhập số liệu thực tế để cập nhật. Dữ liệu chỉ xử lý trên thiết bị, không gửi đi đâu.</p></div>
+  </div>
+
+  <!-- RULES -->
+  <div id="t-rl" class="tc">
+    <div class="rsk">
+      <h4>🛡️ Quản lý rủi ro</h4>
+      <p>Không vay mượn dù giá có hấp dẫn đến đâu. Phân tán BTC trên nhiều sàn và ví. Luôn giữ tối thiểu 10-20% danh mục dưới dạng tiền mặt hoặc stablecoin. Đạn chưa deploy cũng là một vị thế đầu tư.</p>
+    </div>
+    <div class="bk" style="border-color:rgba(96,165,250,.2)">
+      <div style="font-weight:700;font-size:12px;color:var(--b);margin-bottom:6px">⚖️ Rebalancing</div>
+      <p>Khi tỷ trọng BTC vượt ngưỡng mục tiêu trong danh mục, kích hoạt DCA Out: chốt lời % cố định mỗi ngày/tuần cho đến khi tỷ trọng về đúng kế hoạch. Sai lệch trên 10% thì rebalancing ngay, không chờ quý.</p>
+    </div>
+    <div class="bk" style="border-color:rgba(52,211,153,.2)">
+      <div style="font-weight:700;font-size:12px;color:var(--g);margin-bottom:6px">📐 Fib 1/3</div>
+      <p>ATH chu kỳ ~$126.2k. Chia 3 vùng bằng nhau. Hiện BTC đang ở vùng 1/3 dưới. Nếu giá phá đáy cũ, vẽ lại kênh theo đáy mới. Vùng 1/3 trên là tín hiệu bắt đầu chốt lời, không phải mua thêm.</p>
+    </div>
+    <div class="bk" style="border-color:rgba(167,139,250,.2)">
+      <div style="font-weight:700;font-size:12px;color:var(--v);margin-bottom:6px">🔄 Quy tắc chuyển đạn</div>
+      <p>Đạn luôn chảy xuống, không bao giờ chảy ngược lên. Nếu lớp $59k-$56k chưa deploy hết mà giá đã vào $53k, gộp tất cả xuống lớp dưới. Nếu giá bật lên trước khi deploy hết một lớp, giữ nguyên phần dư cho lần giá quay lại.</p>
+    </div>
+    <div class="bk" style="border-color:rgba(247,147,26,.2)">
+      <div style="font-weight:700;font-size:12px;color:var(--acc);margin-bottom:6px">🧠 Tư duy</div>
+      <p>Bỏ mục tiêu avg cụ thể, tập trung tích lũy tối đa trong vùng 50x. Lợi nhuận đến từ kiên trì mua ở vùng thấp và chờ đến mục tiêu dài hạn. Hệ thống chỉ hiệu quả khi tuân thủ nó ngay cả khi thị trường khiến bạn muốn làm ngược lại.</p>
+    </div>
+  </div>
+
+  <div class="ft">Plan v2 · 06/06/2026 · BTC ~$61k · ATH $126.2k<br>Không phải lời khuyên tài chính · DYOR</div>
+</div>
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.tc').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));
+  document.getElementById('t-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+function tz(el){el.classList.toggle('ex')}
+function rc(){
+  const inv=parseFloat(document.getElementById('i1').value)||0;
+  const btc=parseFloat(document.getElementById('i2').value)||0;
+  const p=parseFloat(document.getElementById('i3').value)||0;
+  const avg=btc>0?inv/btc:0;
+  const val=btc*p;
+  const pnl=val-inv;
+  const pnlP=inv>0?(pnl/inv*100):0;
+  const u=(inv/24000)*100;
+  document.getElementById('o1').textContent='$'+Math.round(avg).toLocaleString();
+  document.getElementById('o1').style.color=avg>55000?'var(--r)':'var(--g)';
+  document.getElementById('o2').textContent='$'+Math.round(val).toLocaleString();
+  document.getElementById('o3').textContent=(pnl>=0?'+$':'-$')+Math.abs(Math.round(pnl)).toLocaleString();
+  document.getElementById('o3').style.color=pnl>=0?'var(--g)':'var(--r)';
+  document.getElementById('o4').textContent=(pnlP>=0?'+':'')+pnlP.toFixed(1)+'%';
+  document.getElementById('o4').style.color=pnlP>=0?'var(--g)':'var(--r)';
+  document.getElementById('o5').textContent=Math.round(u)+'%';
+  document.getElementById('o6').style.width=Math.min(u,100)+'%';
+}
+</script>
+</body>
+</html>
